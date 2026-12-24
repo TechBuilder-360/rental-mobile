@@ -1,71 +1,36 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/config/env_config.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../../../../shared/extensions/context_extensions.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../menus/bottom_menu.dart';
 
-/// Starter home screen demonstrating theme, env config, and Riverpod wiring.
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final themeMode = ref.watch(themeModeProvider);
-    final isDark =
-        themeMode == ThemeMode.dark ||
-        (themeMode == ThemeMode.system &&
-            context.theme.brightness == Brightness.dark);
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int selectedIndex = 0;
+
+  void _selectTab(int index) {
+    if (selectedIndex == index) return;
+    setState(() => selectedIndex = index);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pages = buildHomePages(onSelectTab: _selectTab);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(EnvConfig.appName),
-        actions: [
-          IconButton(
-            tooltip: isDark ? 'Switch to light mode' : 'Switch to dark mode',
-            onPressed: () => ref.read(themeModeProvider.notifier).toggle(),
-            icon: Icon(isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Welcome to ${EnvConfig.appName}',
-                        style: context.textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        'Environment: ${EnvConfig.appEnv}',
-                        style: context.textTheme.bodyMedium?.copyWith(
-                          color: context.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.xxs),
-                      Text(
-                        'API: ${EnvConfig.apiBaseUrl}',
-                        style: context.textTheme.bodySmall?.copyWith(
-                          color: context.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+      backgroundColor: AppColors.greenForeground,
+      body: pages[selectedIndex],
+      bottomNavigationBar: NavigationBar(
+        backgroundColor: Colors.white,
+        indicatorColor: AppColors.greenBackground.withValues(alpha: 0.16),
+        selectedIndex: selectedIndex,
+        onDestinationSelected: _selectTab,
+        destinations: homeBottomMenuDestinations(),
       ),
     );
   }
