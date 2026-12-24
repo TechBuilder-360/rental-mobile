@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "759908046613",
+    "project_id": "rental-mobile-techbuilder",
+    "storage_bucket": "rental-mobile-techbuilder.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:759908046613:android:d7690d6b279d101e11fb1c",
+        "android_client_info": {
+          "package_name": "com.example.rental_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDHbNla59hj5cfM2kvT6YdluZ2BGA-jBtE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
