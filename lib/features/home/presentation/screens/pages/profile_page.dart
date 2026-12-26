@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../shared/extensions/context_extensions.dart';
+import '../../../../../core/router/route_names.dart';
+import '../../../../../core/theme/app_colors.dart';
+import '../../../../../core/theme/app_spacing.dart';
+import '../../../../../shared/extensions/context_extensions.dart';
 
 /// Tenant profile page showing account summary, settings options, and sign-out action.
 class ProfilePage extends StatelessWidget {
