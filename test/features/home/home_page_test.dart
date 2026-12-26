@@ -97,20 +97,32 @@ void main() {
         home: Scaffold(body: HomePage(now: DateTime(2026, 12, 24, 9))),
       ),
     );
+<<<<<<< HEAD
     expect(find.text('Good Morning,'), findsOneWidget);
+=======
+    expect(find.text('Good morning,'), findsOneWidget);
+>>>>>>> 063b7364e76469ef304e6cfdffc25d31d1d5ca31
 
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(body: HomePage(now: DateTime(2026, 12, 24, 14))),
       ),
     );
+<<<<<<< HEAD
     expect(find.text('Good Afternoon,'), findsOneWidget);
+=======
+    expect(find.text('Good afternoon,'), findsOneWidget);
+>>>>>>> 063b7364e76469ef304e6cfdffc25d31d1d5ca31
 
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(body: HomePage(now: DateTime(2026, 12, 24, 20))),
       ),
     );
+<<<<<<< HEAD
     expect(find.text('Good Evening,'), findsOneWidget);
+=======
+    expect(find.text('Good evening,'), findsOneWidget);
+>>>>>>> 063b7364e76469ef304e6cfdffc25d31d1d5ca31
   });
 }
