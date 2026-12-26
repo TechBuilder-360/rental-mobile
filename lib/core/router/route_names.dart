@@ -5,6 +5,7 @@ abstract final class RoutePaths {
   static const String login = '/login';
   static const String verify = '/verify';
   static const String home = '/home';
+  static const String agent = '/agent';
 }
 
 /// Centralized GoRouter route names.
@@ -14,4 +15,5 @@ abstract final class RouteNames {
   static const String login = 'login';
   static const String verify = 'verify';
   static const String home = 'home';
+  static const String agent = 'agent';
 }

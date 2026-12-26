@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rental_mobile/features/home/presentation/screens/alerts_page.dart';
+import 'package:rental_mobile/features/home/presentation/screens/pages/alerts_page.dart';
 
 void main() {
   testWidgets('renders notifications list and handles back action', (

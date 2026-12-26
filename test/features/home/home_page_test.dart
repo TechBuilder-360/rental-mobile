@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rental_mobile/features/home/presentation/screens/home_page.dart';
+import 'package:rental_mobile/features/home/presentation/screens/pages/home_page.dart';
 
 void main() {
   testWidgets('renders tenant rent savings dashboard and updates on deposit', (
@@ -14,7 +14,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Good evening,'), findsOneWidget);
+    expect(find.text('Good Evening,'), findsOneWidget);
     expect(find.text('Ada Okafor'), findsOneWidget);
     expect(find.text('RENT SAVINGS'), findsOneWidget);
     expect(find.text('75%'), findsOneWidget);
@@ -97,20 +97,32 @@ void main() {
         home: Scaffold(body: HomePage(now: DateTime(2026, 12, 24, 9))),
       ),
     );
+<<<<<<< HEAD
+    expect(find.text('Good Morning,'), findsOneWidget);
+=======
     expect(find.text('Good morning,'), findsOneWidget);
+>>>>>>> 063b7364e76469ef304e6cfdffc25d31d1d5ca31
 
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(body: HomePage(now: DateTime(2026, 12, 24, 14))),
       ),
     );
+<<<<<<< HEAD
+    expect(find.text('Good Afternoon,'), findsOneWidget);
+=======
     expect(find.text('Good afternoon,'), findsOneWidget);
+>>>>>>> 063b7364e76469ef304e6cfdffc25d31d1d5ca31
 
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(body: HomePage(now: DateTime(2026, 12, 24, 20))),
       ),
     );
+<<<<<<< HEAD
+    expect(find.text('Good Evening,'), findsOneWidget);
+=======
     expect(find.text('Good evening,'), findsOneWidget);
+>>>>>>> 063b7364e76469ef304e6cfdffc25d31d1d5ca31
   });
 }

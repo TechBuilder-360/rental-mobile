@@ -1,18 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../shared/extensions/context_extensions.dart';
+import '../../../../../core/router/route_names.dart';
+import '../../../../../core/theme/app_colors.dart';
+import '../../../../../core/theme/app_spacing.dart';
+import '../../../../../shared/extensions/context_extensions.dart';
 
-/// Tenant profile page showing account summary, settings options, and sign-out action.
+/// Account roles supported across Santa dashboards.
+enum ProfileRole {
+  renter('Ada Okafor', 'Renter account'),
+  landlord('Chinedu Eze', 'Landlord account'),
+  agent('Sam Adeyemi', 'Agent account'),
+  admin('Santa Operations', 'Admin account');
+
+  const ProfileRole(this.defaultName, this.accountLabel);
+
+  final String defaultName;
+  final String accountLabel;
+}
+
+/// Profile page showing account summary, dashboard switcher, settings options, and sign-out action.
 class ProfilePage extends StatelessWidget {
   const ProfilePage({
-    this.fullName = 'Ada Okafor',
-    this.accountType = 'Tenant Account',
+    this.role = ProfileRole.renter,
+    this.fullName,
+    this.accountType,
     this.versionLabel = 'Santa preview · Version 1.0',
     this.onBack,
+    this.onSwitchDashboard,
     this.onPersonalDetailsTap,
     this.onSecurityTap,
     this.onHelpSupportTap,
@@ -20,10 +35,12 @@ class ProfilePage extends StatelessWidget {
     super.key,
   });
 
-  final String fullName;
-  final String accountType;
+  final ProfileRole role;
+  final String? fullName;
+  final String? accountType;
   final String versionLabel;
   final VoidCallback? onBack;
+  final ValueChanged<ProfileRole>? onSwitchDashboard;
   final VoidCallback? onPersonalDetailsTap;
   final VoidCallback? onSecurityTap;
   final VoidCallback? onHelpSupportTap;
@@ -35,6 +52,25 @@ class ProfilePage extends StatelessWidget {
       ..showSnackBar(
         SnackBar(content: Text('$section coming soon.')),
       );
+  }
+
+  void _handleSwitchDashboard(BuildContext context, ProfileRole targetRole) {
+    if (onSwitchDashboard != null) {
+      onSwitchDashboard!(targetRole);
+      return;
+    }
+
+    if (targetRole == ProfileRole.agent) {
+      context.go(RoutePaths.agent);
+      return;
+    }
+
+    if (targetRole == ProfileRole.renter) {
+      context.go(RoutePaths.home);
+      return;
+    }
+
+    _showComingSoon(context, 'Property manager dashboard');
   }
 
   void _handleLogOut(BuildContext context) {
@@ -57,6 +93,8 @@ class ProfilePage extends StatelessWidget {
     final colorScheme = context.colorScheme;
     final cardColor = isDark ? AppColors.darkCard : AppColors.lightCard;
     final borderColor = isDark ? AppColors.darkBorder : AppColors.lightBorder;
+    final resolvedName = fullName ?? role.defaultName;
+    final resolvedAccountType = accountType ?? role.accountLabel;
 
     return SafeArea(
       bottom: false,
@@ -77,8 +115,8 @@ class ProfilePage extends StatelessWidget {
               child: Column(
                 children: [
                   Container(
-                    width: 88,
-                    height: 88,
+                    width: 80,
+                    height: 80,
                     decoration: BoxDecoration(
                       color: AppColors.greenBackground.withValues(alpha: 0.16),
                       shape: BoxShape.circle,
@@ -86,35 +124,43 @@ class ProfilePage extends StatelessWidget {
                     alignment: Alignment.center,
                     child: const Icon(
                       Icons.person_outline_rounded,
-                      size: 40,
+                      size: 36,
                       color: AppColors.greenBackground,
                     ),
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: AppSpacing.md),
                   Text(
-                    fullName,
+                    resolvedName,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
                       letterSpacing: -0.4,
                       color: colorScheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xxs),
                   Text(
-                    accountType,
+                    resolvedAccountType,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 15,
+                      fontSize: 14,
                       color: colorScheme.onSurfaceVariant,
                     ),
                   ),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 20),
+                  _SwitchDashboardDropdown(
+                    currentRole: role,
+                    cardColor: cardColor,
+                    borderColor: borderColor,
+                    onSelectRole: (targetRole) =>
+                        _handleSwitchDashboard(context, targetRole),
+                  ),
+                  const SizedBox(height: 20),
                   Container(
                     decoration: BoxDecoration(
                       color: cardColor,
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: borderColor),
                       boxShadow: [
                         BoxShadow(
@@ -125,7 +171,7 @@ class ProfilePage extends StatelessWidget {
                       ],
                     ),
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(20),
                       child: Material(
                         color: Colors.transparent,
                         child: Column(
@@ -167,27 +213,27 @@ class ProfilePage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: 20),
                   SizedBox(
                     width: double.infinity,
-                    height: 54,
+                    height: 48,
                     child: OutlinedButton.icon(
                       onPressed: () => _handleLogOut(context),
-                      icon: const Icon(Icons.logout_rounded, size: 20),
+                      icon: const Icon(Icons.logout_rounded, size: 18),
                       label: const Text('Log out'),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.error,
                         side: BorderSide(
-                          color: AppColors.error.withValues(alpha: 0.35),
+                          color: AppColors.error.withValues(alpha: 0.30),
                         ),
                         overlayColor: AppColors.error.withValues(alpha: 0.08),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
-                            AppSpacing.radiusFull,
+                            AppSpacing.radiusMd,
                           ),
                         ),
                         textStyle: const TextStyle(
-                          fontSize: 16,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -198,7 +244,7 @@ class ProfilePage extends StatelessWidget {
                     versionLabel,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 12,
                       color: colorScheme.onSurfaceVariant,
                     ),
                   ),
@@ -208,6 +254,129 @@ class ProfilePage extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _SwitchDashboardDropdown extends StatelessWidget {
+  const _SwitchDashboardDropdown({
+    required this.currentRole,
+    required this.cardColor,
+    required this.borderColor,
+    required this.onSelectRole,
+  });
+
+  final ProfileRole currentRole;
+  final Color cardColor;
+  final Color borderColor;
+  final ValueChanged<ProfileRole> onSelectRole;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+
+    return MenuAnchor(
+      alignmentOffset: const Offset(0, 6),
+      style: MenuStyle(
+        backgroundColor: WidgetStatePropertyAll(cardColor),
+        surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+        elevation: const WidgetStatePropertyAll(6),
+        minimumSize: const WidgetStatePropertyAll(Size(288, 0)),
+        shape: WidgetStatePropertyAll(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+            side: BorderSide(color: borderColor),
+          ),
+        ),
+        padding: const WidgetStatePropertyAll(
+          EdgeInsets.symmetric(vertical: AppSpacing.xs),
+        ),
+      ),
+      menuChildren: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(14, 6, 14, 8),
+          child: Text(
+            'Choose a dashboard',
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+        Divider(height: 1, color: borderColor),
+        if (currentRole != ProfileRole.renter)
+          MenuItemButton(
+            leadingIcon: const Icon(Icons.home_outlined, size: 18),
+            onPressed: () => onSelectRole(ProfileRole.renter),
+            child: const Text('Renter dashboard'),
+          ),
+        MenuItemButton(
+          leadingIcon: const Icon(Icons.business_center_outlined, size: 18),
+          onPressed: () => onSelectRole(ProfileRole.agent),
+          child: const Text('Agent dashboard'),
+        ),
+        MenuItemButton(
+          leadingIcon: const Icon(Icons.apartment_rounded, size: 18),
+          onPressed: () => onSelectRole(ProfileRole.landlord),
+          child: const Text('Property manager dashboard'),
+        ),
+      ],
+      builder: (context, controller, child) {
+        return SizedBox(
+          width: double.infinity,
+          height: 48,
+          child: OutlinedButton(
+            onPressed: () {
+              if (controller.isOpen) {
+                controller.close();
+              } else {
+                controller.open();
+              }
+            },
+            style: OutlinedButton.styleFrom(
+              backgroundColor: cardColor,
+              foregroundColor: colorScheme.onSurface,
+              side: BorderSide(color: borderColor),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.dashboard_outlined,
+                      size: 18,
+                      color: AppColors.greenBackground,
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                    Text(
+                      'Switch dashboard',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: colorScheme.onSurface,
+                      ),
+                    ),
+                  ],
+                ),
+                Icon(
+                  controller.isOpen
+                      ? Icons.keyboard_arrow_up_rounded
+                      : Icons.keyboard_arrow_down_rounded,
+                  size: 20,
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -276,15 +445,15 @@ class _ProfileMenuTile extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        padding: const EdgeInsets.all(AppSpacing.md),
         child: Row(
           children: [
             Icon(
               icon,
-              size: 24,
+              size: 20,
               color: AppColors.greenBackground,
             ),
-            const SizedBox(width: AppSpacing.md),
+            const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -292,7 +461,7 @@ class _ProfileMenuTile extends StatelessWidget {
                   Text(
                     title,
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: colorScheme.onSurface,
                     ),
@@ -301,7 +470,7 @@ class _ProfileMenuTile extends StatelessWidget {
                   Text(
                     subtitle,
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: 12,
                       color: colorScheme.onSurfaceVariant,
                     ),
                   ),
@@ -310,7 +479,7 @@ class _ProfileMenuTile extends StatelessWidget {
             ),
             Icon(
               Icons.chevron_right_rounded,
-              size: 22,
+              size: 18,
               color: colorScheme.onSurfaceVariant,
             ),
           ],

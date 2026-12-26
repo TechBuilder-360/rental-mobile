@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rental_mobile/features/home/presentation/screens/pay_rent_page.dart';
+import 'package:rental_mobile/features/home/presentation/screens/pages/pay_rent_page.dart';
 
 void main() {
   testWidgets('reviews breakdown, authorizes with 4-digit PIN, and completes', (
