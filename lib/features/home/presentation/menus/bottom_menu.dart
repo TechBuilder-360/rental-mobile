@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../screens/alerts_page.dart';
-import '../screens/home_page.dart';
-import '../screens/pay_rent_page.dart';
-import '../screens/profile_page.dart';
+import '../screens/pages/alerts_page.dart';
+import '../screens/pages/home_page.dart';
+import '../screens/pages/pay_rent_page.dart';
+import '../screens/pages/profile_page.dart';
 
 /// Returns the bottom navigation destinations for the tenant app shell.
 List<NavigationDestination> homeBottomMenuDestinations() {
